@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Brij Modi — Embedded Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   PCB SILKSCREEN — dark FR4 green, copper trace accent
+   Display: Space Grotesk / Body: Inter / Data: JetBrains Mono
+   ══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#111113; --bg2:#161618; --surface:#1a1a1d; --surface2:#202023;
+  --copper:#c9873c; --copper-lt:#e0a868; --copper-dim:#8a6230;
+  --scope:#6fe0a0; --scope-dim:#3d7a58;
+  --text:#eef0ee; --text2:#a3a6a3; --text3:#6b6e6b;
+  --border:#28282b; --border2:#37373b;
+  --sans:'Inter',sans-serif; --disp:'Space Grotesk',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;
+  background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:28px 28px;}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--border2)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.75rem}
+::selection{background:var(--copper-dim);color:var(--text)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(17,17,19,.88);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border)}
+.nav-in{max-width:1040px;margin:0 auto;padding:0 1.75rem;height:56px;display:flex;align-items:center;gap:2rem}
+.n-logo{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--copper-lt);letter-spacing:.08em}
+.n-links{display:flex;gap:1.75rem;list-style:none;margin-left:auto;font-family:var(--mono);font-size:.78rem}
+.n-links a{text-decoration:none;color:var(--text2);transition:color .15s}
+.n-links a:hover{color:var(--scope)}
+@media(max-width:640px){.n-links{gap:1rem;font-size:.7rem}}
+
+/* HERO */
+#hero{padding:5rem 0 4rem;border-bottom:1px solid var(--border)}
+.pin-label{font-family:var(--mono);font-size:.72rem;color:var(--copper);letter-spacing:.12em;
+  text-transform:uppercase;display:flex;align-items:center;gap:.5rem;margin-bottom:1.5rem}
+.pin-label::before{content:'';width:6px;height:6px;background:var(--scope);border-radius:50%;
+  box-shadow:0 0 6px var(--scope)}
+.hero-name{font-family:var(--disp);font-size:clamp(2.2rem,6vw,3.4rem);font-weight:700;
+  letter-spacing:-.02em;line-height:1.05;margin-bottom:.6rem}
+.hero-role{font-family:var(--mono);font-size:1rem;color:var(--scope);margin-bottom:1.25rem}
+.hero-desc{font-size:.95rem;color:var(--text2);max-width:100%;margin-bottom:2rem}
+.hero-links{display:flex;gap:.75rem;flex-wrap:wrap}
+.hbtn{font-family:var(--mono);font-size:.8rem;padding:.6rem 1.1rem;text-decoration:none;
+  border:1px solid var(--border2);transition:all .15s;display:inline-flex;align-items:center;gap:.4rem}
+.hbtn-fill{background:var(--copper);border-color:var(--copper);color:#0c1410;font-weight:600}
+.hbtn-fill:hover{background:var(--copper-lt);border-color:var(--copper-lt)}
+.hbtn-ghost:hover{border-color:var(--scope);color:var(--scope)}
+
+/* scope trace */
+.scope-box{margin-top:2.5rem;border:1px solid var(--border);background:var(--surface)}
+.scope-head{display:flex;align-items:center;gap:.5rem;padding:.5rem .85rem;border-bottom:1px solid var(--border);
+  font-family:var(--mono);font-size:.68rem;color:var(--text3);letter-spacing:.05em}
+.scope-dot{width:7px;height:7px;border-radius:50%;background:var(--scope)}
+svg.trace{display:block;width:100%;height:auto}
+.trace-path{fill:none;stroke:var(--scope);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 2.2s ease-out forwards .3s}
+.trace-grid line{stroke:var(--border);stroke-width:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.trace-path{animation:none;stroke-dashoffset:0}}
+
+/* SECTION BASE */
+section{padding:3.5rem 0;border-bottom:1px solid var(--border)}
+.sec-label{font-family:var(--mono);font-size:.72rem;color:var(--copper);letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:.5rem}
+.sec-title{font-family:var(--disp);font-size:clamp(1.4rem,3vw,1.9rem);font-weight:600;margin-bottom:1.75rem}
+
+/* PLATFORM TABLE */
+table.platforms{width:100%;border-collapse:collapse;font-size:.85rem}
+table.platforms th{text-align:left;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--text3);padding:.6rem .5rem;border-bottom:1px solid var(--border2)}
+table.platforms td{padding:.75rem .5rem;border-bottom:1px solid var(--border);vertical-align:top}
+table.platforms tr:hover td{background:var(--surface)}
+.plat-name{font-weight:600;color:var(--text)}
+.plat-sub{display:block;font-family:var(--mono);font-size:.72rem;color:var(--text3);margin-top:.15rem}
+.plat-lang{font-family:var(--mono);font-size:.78rem;color:var(--scope)}
+.status{font-family:var(--mono);font-size:.65rem;padding:.15rem .5rem;border:1px solid;display:inline-block}
+.st-bare{color:var(--copper-lt);border-color:var(--copper-dim)}
+.st-hal{color:var(--scope);border-color:var(--scope-dim)}
+.st-pio{color:var(--text2);border-color:var(--border2)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.proj-card{background:var(--bg2);padding:1.4rem 1.5rem}
+.pc-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.4rem;flex-wrap:wrap}
+.pc-title{font-family:var(--disp);font-size:1.05rem;font-weight:600}
+.pc-link{font-family:var(--mono);font-size:.72rem;color:var(--copper-lt);text-decoration:none;white-space:nowrap}
+.pc-link:hover{color:var(--copper)}
+.pc-sub{font-family:var(--mono);font-size:.75rem;color:var(--scope);margin-bottom:.5rem}
+.pc-desc{font-size:.87rem;color:var(--text2);margin-bottom:.75rem}
+.pc-tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:.65rem;padding:.15rem .45rem;background:var(--surface2);color:var(--text2);
+  border:1px solid var(--border2)}
+
+/* EDUCATION / SKILLS ROW */
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media(max-width:640px){.info-row{grid-template-columns:1fr}}
+.info-block h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:.9rem}
+.info-block p{font-size:.88rem;color:var(--text2);margin-bottom:.3rem}
+.skill-list{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-list span{font-family:var(--mono);font-size:.72rem;padding:.3rem .6rem;background:var(--surface);
+  border:1px solid var(--border2);color:var(--text2)}
+
+/* CONTACT */
+#contact{border-bottom:none}
+.contact-title{font-family:var(--disp);font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;margin-bottom:.75rem}
+.contact-sub{color:var(--text2);font-size:.92rem;margin-bottom:1.75rem;max-width:480px}
+.contact-list{display:flex;flex-direction:column;gap:.6rem;font-family:var(--mono);font-size:.85rem}
+.contact-list a{text-decoration:none;color:var(--text)}
+.contact-list a:hover{color:var(--scope)}
+.contact-list .lbl{color:var(--text3);display:inline-block;width:80px}
+footer{padding:1.5rem 0;text-align:center;font-family:var(--mono);font-size:.7rem;color:var(--text3)}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <div class="n-logo">BRIJ MODI</div>
+  <ul class="n-links">
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<section id="hero"><div class="wrap">
+  <div class="pin-label">status · open to work</div>
+  <h1 class="hero-name">Brij Modi</h1>
+  <div class="hero-role">Embedded Firmware &amp; Hardware Engineer</div>
+  <p class="hero-desc">I'm a recent Electronics & Telecommunication Engineering graduate from DJSCE, Mumbai, 
+    seeking opportunities in embedded firmware and hardware development. My work focuses on bare-metal C for 
+    STM32 and ESP32, while expanding my experience with Raspberry Pi Pico. My projects include logic 
+    analyzers, flight controllers, IoT systems, custom PCB design, and low-level firmware development.</p>
+  <div class="hero-links">
+    <a class="hbtn hbtn-fill" href="#projects">View Projects</a>
+    <a class="hbtn hbtn-ghost" href="https://github.com/BrijModi" target="_blank">GitHub ↗</a>
+    <a class="hbtn hbtn-ghost" href="#contact">Contact</a>
+  </div>
+
+  <div class="scope-box">
+    <div class="scope-head"><span class="scope-dot"></span> CH1 — LOGIC CAPTURE — 1MS/s</div>
+    <svg class="trace" viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+      <g class="trace-grid">
+        <line x1="0" y1="35" x2="900" y2="35"/><line x1="0" y1="70" x2="900" y2="70"/>
+        <line x1="0" y1="105" x2="900" y2="105"/>
+        <line x1="150" y1="0" x2="150" y2="140"/><line x1="300" y1="0" x2="300" y2="140"/>
+        <line x1="450" y1="0" x2="450" y2="140"/><line x1="600" y1="0" x2="600" y2="140"/>
+        <line x1="750" y1="0" x2="750" y2="140"/>
+      </g>
+      <path class="trace-path" d="M0,105 L25,105 L25,35 L90,35 L90,105 L105,105 L105,35 L155,35 L155,105
+        L245,105 L245,35 L265,35 L265,105 L305,105 L305,35 L375,35 L375,105 L390,105 L390,35 L445,35 L445,105
+        L475,105 L475,35 L555,35 L555,105 L575,105 L575,35 L900,35"/>
+    </svg>
+  </div>
+</div></section>
+
+<section id="platforms">
+  <div class="wrap">
+    <div class="sec-label">Hardware</div>
+    <h2 class="sec-title">Platforms I've Programmed</h2>
+
+    <table class="platforms">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Toolchain</th>
+          <th>Key Technologies</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>
+            <span class="plat-name">STM32F446RE</span>
+            <span class="plat-sub">Nucleo-64</span>
+          </td>
+          <td class="plat-lang">STM32CubeIDE · VS Code</td>
+          <td class="plat-lang">HAL · Registers · DMA</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="plat-name">RPi Pico 2W</span>
+            <span class="plat-sub">PIO state machines</span>
+          </td>
+          <td class="plat-lang">MicroPython · VS Code</td>
+          <td class="plat-lang">PIO · PWM · Wi-Fi</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="plat-name">ESP32</span>
+            <span class="plat-sub">Flight controller, dev-kit PCB</span>
+          </td>
+          <td class="plat-lang">Arduino IDE</td>
+          <td class="plat-lang">Wi-Fi · OTA · PWM</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="plat-name">ESP8266</span>
+            <span class="plat-sub">D1 Mini · Plant watering system</span>
+          </td>
+          <td class="plat-lang">Arduino IDE</td>
+          <td class="plat-lang">Wi-Fi · Blynk · OTA</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="plat-name">Arduino Uno</span>
+            <span class="plat-sub">Prototyping &amp; sensors</span>
+          </td>
+          <td class="plat-lang">Arduino IDE</td>
+          <td class="plat-lang">ADC · PWM · UART</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="projects"><div class="wrap">
+  <div class="sec-label">Build Log</div>
+  <h2 class="sec-title">Projects</h2>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="pc-top">
+        <div class="pc-title">STM32 Logic Analyzer</div>
+        <a class="pc-link" href="https://github.com/BrijModi/STM32-Logic-Analyzer.git" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="pc-sub">STM32F446RE · USB Logic Analyzer · DMA-Based GPIO Capture</div>
+      <p class="pc-desc">Developed an 8-channel logic analyzer on the STM32F446RE for high-speed digital signal capture. 
+        Uses DMA-based GPIO sampling and USB-CDC streaming with the SUMP protocol, enabling seamless integration with 
+        PulseView for real-time waveform analysis.</p>
+      <div class="pc-tags"><span class="tag">DMA</span><span class="tag">Timers</span><span class="tag">SUMP</span>
+        <span class="tag">USB CDC</span><span class="tag">GPIO</span><span class="tag">Bare-metal C</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="pc-top">
+        <div class="pc-title">STM32 Environmental Data Logger</div>
+        <a class="pc-link" href="https://github.com/BrijModi/STM32-Environmental-Data-Logger.git" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="pc-sub">STM32F446RE · Sensor Data Acquisition · Multi-Sensor</div>
+      <p class="pc-desc">Designed an STM32-based environmental data logger that periodically acquires temperature, 
+        humidity, pressure, altitude, GPS, and air quality data. Implemented using both register-level programming 
+        and STM32 HAL, integrating I²C, SPI, UART, and ADC peripherals with timer-driven telemetry logging over UART.</p>
+      <div class="pc-tags"><span class="tag">I2C</span><span class="tag">SPI</span><span class="tag">UART</span>
+        <span class="tag">ADC</span><span class="tag">Timers</span><span class="tag">Bare-metal C</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="pc-top">
+        <div class="pc-title">ESP32 Quadcopter Flight Controller</div>
+        <a class="pc-link" href="https://github.com/BrijModi/ESP32-Quadcopter-FlightController" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="pc-sub">ESP32 · Flight Control · Sensor Fusion</div>
+      <p class="pc-desc">Designed an ESP32-based quadcopter flight controller 
+        with nested PID control for attitude stabilization. Integrates MPU6050 IMU data over I2C with 
+        complementary filter and controls BLDC motors via PWM-based ESC interfaces on a custom-designed PCB.</p>
+      <div class="pc-tags"><span class="tag">C++</span><span class="tag">Nested PID</span>
+        <span class="tag">MPU6050</span><span class="tag">PWM</span><span class="tag">KiCad</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="pc-top">
+        <div class="pc-title">Aeroponics Farming using IoT</div>
+        <a class="pc-link" href="https://github.com/BrijModi/Aeroponics-Farming-using-IoT" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="pc-sub">ESP32 · Smart Agriculture · IoT</div>
+      <p class="pc-desc">Built an ESP32-based IoT aeroponics system with automated misting using configurable sensor thresholds. 
+        Integrates TDS, MQ135, DHT22, and BH1750 sensors for real-time environmental monitoring and remote control via Blynk.</p>
+      <div class="pc-tags"><span class="tag">Wi-Fi</span><span class="tag">I2C</span><span class="tag">ADC</span>
+        <span class="tag">Sensors</span><span class="tag">Blynk</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="pc-top">
+        <div class="pc-title">ESP32 Dev Kit Clone</div>
+        <a class="pc-link" href="https://github.com/BrijModi/ESP32-Dev-Kit-Clone" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="pc-sub">2-layer PCB · KiCad 9.0</div>
+      <p class="pc-desc">Designed a 2-layer ESP32 Dev Kit clone in KiCad, including complete 
+        schematic capture and PCB layout. Implemented the entire hardware design from scratch, 
+        covering power, programming, and peripheral support circuits.</p>
+      <div class="pc-tags"><span class="tag">KiCad</span><span class="tag">Schematic</span>
+      <span class="tag">PCB Layout</span><span class="tag">BOM</span></div>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sec-label">Background</div>
+  <h2 class="sec-title">About</h2>
+  <div class="info-row">
+    <div class="info-block">
+      <h3>Education</h3>
+      <p><strong style="color:var(--text)">B.Tech, Electronics &amp; Telecommunication Engineering</strong></p>
+      <p>Dwarkadas J. Sanghvi College of Engineering, Mumbai</p>
+      <p>Honors in Intelligent Connectivity (5G & IoT)</p>
+    </div>
+    <div class="info-block">
+      <h3>Technical Skills & Tools</h3>
+      <div class="skill-list">
+        <span>Bare-metal C</span><span>STM32</span>
+        <span>ESP32</span><span>UART</span><span>I2C</span><span>SPI</span>
+        <span>KiCad</span><span>PCB Design</span><span>Hardware Debugging</span>
+        <span>Software Debugging</span><span>Git</span><span>Soldering</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="sec-label">Get In Touch</div>
+  <div class="contact-title">Let's Connect</div>
+  <p class="contact-sub">I'm currently seeking embedded firmware and hardware engineering opportunities. 
+    I'm happy to discuss bare-metal STM32 firmware, embedded systems, communication protocols (UART, I²C, SPI), 
+    and PCB design in KiCad.</p>
+  <div class="contact-list">
+    <div><span class="lbl">Email</span><a href="mailto:brijmodi2711@gmail.com">brijmodi2711@gmail.com</a></div>
+    <div><span class="lbl">GitHub</span><a href="https://github.com/BrijModi" target="_blank">github.com/BrijModi</a></div>
+    <div><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/brij-modi-9104b5291/" target="_blank">linkedin.com/in/brij-modi</a></div>
+  </div>
+</div></section>
+
+<footer>Built with bare-metal energy · Mumbai, India</footer>
+
+</body>
+</html>
